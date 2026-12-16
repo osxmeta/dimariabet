@@ -18,14 +18,19 @@ if (DM.isHome) {
         });
 
     function slider(list) {
-        var s = DM.el('section', { class: 'dm-slider' }, list.map(function (p, i) {
-            return '<a class="dm-slide' + (i ? '' : ' is-on') + '" href="/tr/promotions/' + p.slug + '/">' +
-                '<img src="' + p.imageUrl + '" alt="" loading="lazy">' +
+        // Açıklama başlığı tekrar ediyorsa baştan at
+        function desc(p) {
+            var t = p.title.replace(/[\s!.]+$/, ''), d = (p.shortDescription || '').replace(/\s+/g, ' ').trim();
+            return d.indexOf(t) === 0 ? d.slice(t.length).replace(/^[\s!.:–-]+/, '') : d;
+        }
+        var s = DM.el('section', { class: 'dm-slider' }, '<div class="dm-slider__stage">' + list.map(function (p, i) {
+            return '<a class="dm-slide' + (i ? '' : ' is-on') + '" href="/tr/promotions/' + p.slug + '/" draggable="false">' +
+                '<img src="' + p.imageUrl + '" alt="" decoding="async" draggable="false">' +
                 '<div class="dm-slide__text"><span class="dm-slide__tag">' + ({ casino: 'Casino', spor: 'Spor' }[p.category] || 'Promosyon') + '</span>' +
-                '<h2>' + p.title + '</h2><p>' + (p.shortDescription || '') + '</p><span class="dm-slide__btn">Hemen Katıl →</span></div></a>';
-        }).join('') + '<div class="dm-slider__dots">' + list.map(function (_, i) {
-            return '<button aria-label="' + (i + 1) + '"' + (i ? '' : ' class="is-on"') + '></button>';
-        }).join('') + '</div><button class="dm-slider__nav" data-d="-1">‹</button><button class="dm-slider__nav" data-d="1">›</button>');
+                '<h2>' + p.title.replace(/\s+!$/, '!') + '</h2><p>' + desc(p) + '</p><span class="dm-slide__btn">Hemen Katıl</span></div></a>';
+        }).join('') + '</div><div class="dm-slider__dots">' + list.map(function (_, i) {
+            return '<button aria-label="' + (i + 1) + '"' + (i ? '' : ' class="is-on"') + '><i></i></button>';
+        }).join('') + '</div><button class="dm-slider__nav" data-d="-1" aria-label="Önceki"></button><button class="dm-slider__nav" data-d="1" aria-label="Sonraki"></button>');
 
         var cur = 0, slides = s.querySelectorAll('.dm-slide'), dots = s.querySelectorAll('.dm-slider__dots button');
         function go(i) {
@@ -33,9 +38,20 @@ if (DM.isHome) {
             slides.forEach(function (e, k) { e.classList.toggle('is-on', k === cur); });
             dots.forEach(function (e, k) { e.classList.toggle('is-on', k === cur); });
         }
+        // Süreyi CSS ilerleme çubuğu belirler: dolunca sonraki slayt (hover'da durur)
+        s.addEventListener('animationend', function (e) { if (e.target.parentNode.classList.contains('is-on')) go(cur + 1); });
         dots.forEach(function (b, k) { b.onclick = function () { go(k); }; });
         s.querySelectorAll('.dm-slider__nav').forEach(function (b) { b.onclick = function () { go(cur + +b.dataset.d); }; });
-        setInterval(function () { if (!s.matches(':hover')) go(cur + 1); }, 5000);
+
+        // Parmakla / fareyle kaydırma
+        var x0 = null, moved = false;
+        s.addEventListener('pointerdown', function (e) { x0 = e.clientX; moved = false; });
+        s.addEventListener('pointerup', function (e) {
+            if (x0 === null) return;
+            var dx = e.clientX - x0; x0 = null;
+            if (Math.abs(dx) > 40) { moved = true; go(cur + (dx < 0 ? 1 : -1)); }
+        });
+        s.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
         return s;
     }
 

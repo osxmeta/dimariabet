@@ -50,3 +50,10 @@
 | `src/core/core.js` | `DM.isHome`, `DM.mount` (React silerse geri koyar), `DM.icon` (SVG ikon seti). |
 | `src/home/sections.*` | Ana sayfa: kayan duyuru bandı, promosyon slider (API'den, 5 sn otomatik, ok + nokta), 4 özellik kutusu, 6 renkli kategori kartı, canlı artan Mega Jackpot sayacı, ödeme yöntemleri bandı. |
 | `src/nav/nav.*` | Masaüstü üst bar: Promosyonlar + VIP butonları. Mobil: sabit alt menü (Menü, Casino, Spor, ortada büyük Promosyon, Destek); destek baloncuğu mobilde gizli. |
+
+## 2026-12-16 (v6 - Akıcı slider + kompakt hero)
+
+| Dosya | Güncelleme |
+|-------|-----------|
+| `src/home/sections.js` | Slider süresini CSS ilerleme çubuğu belirler (hover'da durur), parmak/fare ile kaydırma, açıklamada başlık tekrarı ve "Bonusu !" boşluğu temizlenir. |
+| `src/home/sections.css` | Yumuşak çapraz geçiş + yavaş zoom (Ken Burns), yazılar sırayla süzülür, ilerleme çubuklu noktalar, cam efektli oklar, kenarları silikleşen duyuru bandı. Hero slider altında kompakt şerit: kayıt kartı + küçültülmüş Casino/Spor kartları. `prefers-reduced-motion` desteği. |

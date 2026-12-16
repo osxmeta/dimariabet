@@ -1,7 +1,8 @@
 {
-  "active": "v1",
+  "active": "v2",
   "versions": [
-    "v1"
+    "v1",
+    "v2"
   ],
-  "lastBuild": "2026-12-16T15:37:53.336Z"
+  "lastBuild": "2026-12-16T15:40:01.414Z"
 }

@@ -30,9 +30,10 @@ code/
 
 - Panel JS'i `(function(){'use strict';try{…}catch…})()` ile sarıyor → loader'a `<script>` yazma.
 - Bundle'da her JS dosyası kendi IIFE + try/catch'inde: biri patlarsa diğerleri çalışır. Hata: konsolda `[dimaria] <dosya>`.
-- Paylaşılan yardımcılar `window.DM`: `$`, `$$`, `waitFor`, `onDom`, `section()`, `isGuest()`, `isMobile()`, `el()`.
+- Paylaşılan yardımcılar `window.DM`: `$`, `el()`, `waitFor()`, `isGuest(cb)`, `log()`.
+- Sadece resmi `Folder__local` class'larını hedefle; `.btn`/`.card`/`.pill` gibi utility class'lar garanti dışı → kendi `dm-` class'larını yaz (`../docs/00-resmi-kurallar.md`).
 - React'in node'larını silme/taşıma/`innerHTML` ile ezme; gizlemek için CSS, eklemek için `insertAdjacentElement`.
-- Site her linkte tam yenileme yapar → kod her sayfada baştan çalışır; modallar/sekmeler için `DM.onDom`.
+- Site her linkte tam yenileme yapar → kod her sayfada baştan çalışır; sonradan gelen öğeler için `DM.waitFor`.
 - Seçiciler hash'siz `.Bilesen__sinif`; sayfa türü için `.Shell__shell[data-section="casino|spor|neutral"]`.
 - Renkler için sitenin değişkenleri: `var(--brand)`, `var(--surface)`, `var(--text)`…
 - Aynı versiyon klasörünün üstüne yazma (jsDelivr `@main` önbelleği ~12 saate kadar eski dosyayı verir); her yayın `--new`.

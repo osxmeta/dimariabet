@@ -1,106 +1,64 @@
-/* ============================================================
-   DIMARIABET - Hoş geldin popup'ı  (src/popup/popup.css ile)
-   - Sitenin kendi promosyon API'sinden içerik çeker (öne çıkan: hoş geldin bonusu)
-   - Oturum başına 1 kez gösterilir (sessionStorage)
-   - ?dmtest=1 → her seferinde zorla göster (test için)
-   ============================================================ */
+/* DIMARIABET - Hoş geldin popup'ı (popup.css ile)
+   Oturum başına 1 kez; ?dmtest=1 ile her açılışta. */
 
 var KEY = 'dm-popup-shown';
-var PREFERRED_SLUG = '100-percent-welcome-bonus';
-var DELAY = 1500;
+var SLUG = '100-percent-welcome-bonus';
+var API = 'https://api.' + location.hostname.replace(/^www\./, '');
 
-var force = new URLSearchParams(location.search).get('dmtest') === '1';
-var seen = false;
-try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+var force = location.search.indexOf('dmtest=1') > -1;
+if (force || sessionStorage.getItem(KEY) !== '1') setTimeout(load, 1500);
 
-if (force || !seen) {
-    setTimeout(start, DELAY);
-}
-
-function start() {
-    if (DM.$('#dm-popup')) return;
-    var api = 'https://api.' + location.hostname.replace(/^www\./, '');
-    fetch(api + '/api/public/promotions?page=home&locale=tr', { credentials: 'include' })
+function load() {
+    fetch(API + '/api/public/promotions?page=home&locale=tr', { credentials: 'include' })
         .then(function (r) { return r.json(); })
         .then(function (d) {
-            var list = (d && d.promotions) || [];
-            var p = list.filter(function (x) { return x.slug === PREFERRED_SLUG; })[0] ||
+            var list = d.promotions || [];
+            var p = list.filter(function (x) { return x.slug === SLUG; })[0] ||
                     list.filter(function (x) { return x.imageUrl; })[0];
-            show(p);
-        })
-        .catch(function (e) {
-            console.error('[dimaria] popup', e);
-            show(null);
+            if (p) DM.isGuest(function (guest) { show(p, guest); });
         });
 }
 
-function plain(html) {
-    var t = document.createElement('div');
-    t.innerHTML = String(html || '').replace(/<br\s*\/?>/gi, ' ');
-    return (t.textContent || '').replace(/\s+/g, ' ').trim();
-}
-
-function show(p) {
+function show(p, guest) {
     if (DM.$('#dm-popup')) return;
-    // Giriş/Kayıt modalı açıksa onun üstüne binme
-    if (DM.$('.AuthModal__overlay')) {
-        setTimeout(function () { show(p); }, 2000);
-        return;
-    }
+    if (DM.$('.AuthModal__overlay')) return setTimeout(function () { show(p, guest); }, 2000);
 
-    var title = p ? p.title : 'DimariaBet\'e Hoş Geldin!';
-    var desc = p ? plain(p.shortDescription) : '15.000\'den fazla casino oyunu ve spor bahisleri seni bekliyor.';
+    var tmp = DM.el('div', {}, String(p.shortDescription || '').replace(/<br\s*\/?>/gi, ' '));
+    var desc = tmp.textContent.replace(/\s+/g, ' ').trim();
     if (desc.length > 170) desc = desc.slice(0, 167) + '…';
-    var href = p ? '/tr/promotions/' + p.slug + '/' : '/tr/promotions/';
 
-    var ov = DM.el('div', { id: 'dm-popup', class: 'dm-popup-overlay', role: 'dialog', 'aria-modal': 'true' });
-    var box = DM.el('div', { class: 'dm-popup' });
+    var ov = DM.el('div', { id: 'dm-popup', class: 'dm-popup-overlay' },
+        '<div class="dm-popup">' +
+            (p.imageUrl ? '<img class="dm-popup__img" alt="" src="' + p.imageUrl + '">' : '') +
+            '<div class="dm-popup__body">' +
+                '<span class="dm-popup__badge">Özel Fırsat</span>' +
+                '<h3 class="dm-popup__title"></h3>' +
+                '<p class="dm-popup__desc"></p>' +
+                '<div class="dm-popup__actions">' +
+                    '<a class="dm-popup__btn" href="/tr/promotions/' + p.slug + '/">Detaylar</a>' +
+                    (guest ? '<button type="button" class="dm-popup__btn dm-popup__btn--primary" data-dm="kayit">Hemen Kayıt Ol</button>' : '') +
+                '</div>' +
+            '</div>' +
+            '<button type="button" class="dm-popup__close" aria-label="Kapat">&times;</button>' +
+        '</div>');
+    DM.$('.dm-popup__title', ov).textContent = p.title;
+    DM.$('.dm-popup__desc', ov).textContent = desc;
 
-    if (p && p.imageUrl) {
-        var img = DM.el('img', { class: 'dm-popup__img', alt: '' });
-        img.src = p.imageUrl;
-        box.appendChild(img);
+    function close() {
+        ov.classList.remove('dm-open');
+        setTimeout(function () { ov.remove(); }, 250);
     }
-
-    var body = DM.el('div', { class: 'dm-popup__body' });
-    body.appendChild(DM.el('span', { class: 'dm-popup__badge' }, 'Özel Fırsat'));
-    var h = DM.el('h3', { class: 'dm-popup__title' }); h.textContent = title; body.appendChild(h);
-    var ds = DM.el('p', { class: 'dm-popup__desc' }); ds.textContent = desc; body.appendChild(ds);
-
-    var actions = DM.el('div', { class: 'dm-popup__actions' });
-    var detail = DM.el('a', { class: 'btn btn-surface', href: href }, 'Detaylar');
-    actions.appendChild(detail);
-    if (DM.isGuest()) {
-        var reg = DM.el('button', { class: 'btn btn-brand', type: 'button' }, 'Hemen Kayıt Ol');
-        reg.addEventListener('click', function () {
+    ov.addEventListener('click', function (e) {
+        if (e.target === ov || e.target.closest('.dm-popup__close')) close();
+        if (e.target.closest('[data-dm="kayit"]')) {
             close();
-            var b = DM.$('.TopBar__right .btn-brand');
-            if (b) b.click();
-        });
-        actions.appendChild(reg);
-    } else {
-        detail.className = 'btn btn-brand';
-    }
-    body.appendChild(actions);
-    box.appendChild(body);
+            var btns = document.querySelectorAll('.TopBar__right button');   // Kayıt = TopBar'daki son buton
+            if (btns.length) btns[btns.length - 1].click();
+        }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); }, { once: true });
 
-    var x = DM.el('button', { class: 'dm-popup__close', type: 'button', 'aria-label': 'Kapat' }, '&times;');
-    x.addEventListener('click', close);
-    box.appendChild(x);
-
-    ov.appendChild(box);
-    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
-    document.addEventListener('keydown', onKey);
     document.body.appendChild(ov);
     requestAnimationFrame(function () { ov.classList.add('dm-open'); });
-
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-    DM.log('popup gösterildi', p ? p.slug : '(yedek içerik)');
-
-    function onKey(e) { if (e.key === 'Escape') close(); }
-    function close() {
-        document.removeEventListener('keydown', onKey);
-        ov.classList.remove('dm-open');
-        setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 250);
-    }
+    sessionStorage.setItem(KEY, '1');
 }

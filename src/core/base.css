@@ -1,0 +1,10 @@
+/* ============================================================
+   DIMARIABET - base.css
+   Ortak değişkenler / küçük düzeltmeler.
+   Sitenin tema değişkenleri: var(--brand), var(--surface), var(--text)... (docs/02-kod-yapisi.md)
+   Seçiciler hash'siz: .Bilesen__sinif   (docs/04-bolumler.md)
+   ============================================================ */
+
+:root {
+    --dm-radius: var(--r-lg, 12px);
+}

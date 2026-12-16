@@ -1,0 +1,38 @@
+# DIMARIABET — Özel CSS/JS Bundle Sistemi
+
+Panelin **JS alanına sadece `dist/loader.js` girer** (CSS alanı boş kalır). Loader, GitHub'daki
+versiyonlu bundle'ı jsDelivr üzerinden yükler. Site analizi: `../docs/`.
+
+```
+code/
+├── build.config.js     ← AKTİF DOSYA LİSTESİ (CSS_FILES / JS_FILES, repo adı)
+├── bundler.js          ← birleştirici (build + dev ortak)
+├── build.js            ← dist/vN/ üretir, dist/loader.js'i yazar
+├── dev-server.js       ← localhost:3000, src'den canlı bundle
+├── src/
+│   ├── core/base.css   ← ortak CSS
+│   ├── core/core.js    ← window.DM yardımcıları (HER ZAMAN İLK JS)
+│   └── <ozellik>/<ozellik>.css|js   ← yeni işler buraya, sonra build.config.js'e ekle
+└── dist/
+    ├── loader.js       ← PANELE YAPIŞTIRILAN KOD (<script> etiketi olmadan)
+    ├── version.json
+    └── v1/bundle.css, bundle.js
+```
+
+## Akış
+
+1. `src/<ozellik>/` altına CSS/JS yaz, `build.config.js` listesine ekle.
+2. Test: `npm run dev` → sitede `?dmdev=1` (loader paneldeyse) ya da `localhost:3000`'deki bookmarklet.
+3. Yayın: `node build.js --new` → commit + push → paneldeki loader'da `V = "vN"` yap.
+4. Geri dönüş: paneldeki `V`'yi eski versiyona çevirmek yeterli (eski klasörler silinmez).
+
+## Kurallar (bu siteye özel)
+
+- Panel JS'i `(function(){'use strict';try{…}catch…})()` ile sarıyor → loader'a `<script>` yazma.
+- Bundle'da her JS dosyası kendi IIFE + try/catch'inde: biri patlarsa diğerleri çalışır. Hata: konsolda `[dimaria] <dosya>`.
+- Paylaşılan yardımcılar `window.DM`: `$`, `$$`, `waitFor`, `onDom`, `section()`, `isGuest()`, `isMobile()`, `el()`.
+- React'in node'larını silme/taşıma/`innerHTML` ile ezme; gizlemek için CSS, eklemek için `insertAdjacentElement`.
+- Site her linkte tam yenileme yapar → kod her sayfada baştan çalışır; modallar/sekmeler için `DM.onDom`.
+- Seçiciler hash'siz `.Bilesen__sinif`; sayfa türü için `.Shell__shell[data-section="casino|spor|neutral"]`.
+- Renkler için sitenin değişkenleri: `var(--brand)`, `var(--surface)`, `var(--text)`…
+- Aynı versiyon klasörünün üstüne yazma (jsDelivr `@main` önbelleği ~12 saate kadar eski dosyayı verir); her yayın `--new`.

@@ -1,0 +1,119 @@
+/* DIMARIABET v1 */
+
+/* ===== src/core/base.css ===== */
+/* ============================================================
+   DIMARIABET - base.css
+   Ortak değişkenler / küçük düzeltmeler.
+   Sitenin tema değişkenleri: var(--brand), var(--surface), var(--text)... (docs/02-kod-yapisi.md)
+   Seçiciler hash'siz: .Bilesen__sinif   (docs/04-bolumler.md)
+   ============================================================ */
+
+:root {
+    --dm-radius: var(--r-lg, 12px);
+}
+
+/* ===== src/popup/popup.css ===== */
+/* ============================================================
+   DIMARIABET - Hoş geldin popup'ı  (src/popup/popup.js ile)
+   z-index 90: canlı destek (70) üstünde, AuthModal (100) altında
+   ============================================================ */
+
+.dm-popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md, 16px);
+    background: rgba(5, 12, 20, .72);
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+.dm-popup-overlay.dm-open { opacity: 1; }
+
+.dm-popup {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    overflow: hidden;
+    background: var(--surface, #203743);
+    border: 1px solid var(--border, #2a4151);
+    border-radius: var(--r-lg, 12px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+    color: var(--text, #f7fafc);
+    font-family: var(--font-sans, Inter, sans-serif);
+    transform: translateY(16px) scale(.97);
+    transition: transform .3s cubic-bezier(.2, .9, .3, 1.2);
+}
+.dm-popup-overlay.dm-open .dm-popup { transform: none; }
+
+.dm-popup__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--surface-alt, #13232d);
+}
+
+.dm-popup__body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dm-popup__badge {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: var(--r-pill, 999px);
+    background: var(--accent-active, var(--accent, #118505));
+    color: var(--accent-text, #fff);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.dm-popup__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.dm-popup__desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-muted, #9fbed0);
+}
+
+.dm-popup__actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+.dm-popup__actions .btn { flex: 1; text-decoration: none; }
+
+.dm-popup__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .55);
+    color: #fff;
+    font-size: 18px;
+    line-height: 34px;
+    cursor: pointer;
+    transition: background var(--transition, 150ms ease);
+}
+.dm-popup__close:hover { background: rgba(0, 0, 0, .8); }
+
+@media (max-width: 480px) {
+    .dm-popup__title { font-size: 19px; }
+    .dm-popup__actions { flex-direction: column; }
+}

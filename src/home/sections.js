@@ -16,7 +16,7 @@ if (DM.isHome) {
         'withdrawal-limits-have-been-updated': '@brand/card.webp',
         '30-percent-wager-free-instant-loss-bonus': '@brand/dealer.webp',
         'extra-deposit-freespins': '@brand/zeus.webp',
-        '100-percent-welcome-bonus': '@brand/welcome.webp'
+        '100-percent-welcome-bonus': '@brand/zeusdark.webp'
     };
     function slideImage(p) {
         return Object.prototype.hasOwnProperty.call(artwork, p.slug) ? artwork[p.slug] : p.imageUrl;
@@ -50,7 +50,15 @@ if (DM.isHome) {
             if (src !== p.imageUrl) {
                 slide.classList.add('dm-slide--brand');
                 slide.dataset.campaign = p.slug;
+                if (p.slug === '100-percent-welcome-bonus') {
+                    var picture = DM.el('picture');
+                    var mobile = DM.el('source', { media: '(max-width: 500px)', srcset: '@brand/zeusmobile.webp' });
+                    slide.insertBefore(picture, image);
+                    picture.appendChild(mobile);
+                    picture.appendChild(image);
+                }
                 image.onerror = function () {
+                    if (mobile) mobile.remove();
                     image.onerror = null;
                     slide.classList.remove('dm-slide--brand');
                     delete slide.dataset.campaign;

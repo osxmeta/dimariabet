@@ -387,3 +387,15 @@
         -webkit-mask-image: linear-gradient(transparent, black 14%);
     }
 }
+
+/* Zeus görseli metinsizdir. Başlık ve buton standart kampanya alanından gelir. */
+.dm-slider .dm-slide--brand[data-campaign="100-percent-welcome-bonus"] img {
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    object-fit: cover;
+    object-position: 68% top;
+    mask-image: none;
+    -webkit-mask-image: none;
+}

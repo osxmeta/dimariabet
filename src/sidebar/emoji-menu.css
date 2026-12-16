@@ -83,7 +83,7 @@
 
 /* Açılışta öğeler sırayla süzülür */
 @keyframes dm-side-in { from { opacity: 0; transform: translateX(-14px); } }
-.Sidebar__menu > * { animation: dm-side-in .55s var(--dm-ease, ease) both; animation-delay: min(calc(var(--i, 0) * 28ms), 700ms); }
+.dm-first .Sidebar__menu > * { animation: dm-side-in .55s var(--dm-ease, ease) both; animation-delay: min(calc(var(--i, 0) * 28ms), 700ms); }
 
 /* Ayırıcı ve başlık */
 .Sidebar__divider { background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent) !important; border: 0 !important; height: 1px; }
@@ -103,6 +103,6 @@
 .Sidebar__collapsed .Sidebar__navItem::before { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-    .Sidebar__menu > * { animation: none; }
+    .dm-first .Sidebar__menu > * { animation: none; }
     .dm-emo, .Sidebar__navLabel { transition: none; }
 }

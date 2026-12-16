@@ -19,6 +19,7 @@ module.exports = {
         'src/sidebar/emoji-menu.css',
         'src/home/sections.css',
         'src/nav/nav.css',
+        'src/nav/spa.css',
         'src/popup/popup.css',
     ],
 
@@ -28,6 +29,7 @@ module.exports = {
         'src/sidebar/emoji-menu.js',
         'src/home/sections.js',
         'src/nav/nav.js',
+        'src/nav/spa.js',
         'src/popup/popup.js',
     ],
 };

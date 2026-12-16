@@ -70,3 +70,11 @@
 |-------|-----------|
 | `src/sidebar/emoji-menu.*` | Sol menü ve Casino/Spor sekmelerinde ikonlar yerine animasyonlu 3D emojiler (Google Noto Animated Emoji, **CC BY 4.0**, Lottie; oynatıcı jsDelivr `lottie-web@5.12.2` light). Normalde sabit; üstüne gelince oynar; bulunulan sayfanın öğesi sürekli oynar; dokunmatikte sırayla bir kez oynar. Yaylanan emoji, sol yeşil çizgi, parıltı, sırayla süzülerek açılış, Promosyonlar'da nabız noktası. |
 | `src/theme/layout.css` | Eski sidebar hover kuralları kaldırıldı (emoji-menu.css'e taşındı). |
+
+## 2026-12-16 (v9 - SPA hissi)
+
+| Dosya | Güncelleme |
+|-------|-----------|
+| `src/nav/spa.js` | Gerçek SPA mümkün değil (test: `next.router.push` adresi ve RSC verisini değiştiriyor ama sitenin Shell'i içeriği yenilemiyor; platform kodu). Yerine: linkin üstüne gelince prerender (Speculation Rules, Chrome/Edge), destek yoksa prefetch; ana sayfalar önden prefetch; sol menü kaydırma konumu korunur; `dm-first` sınıfı (ilk giriş). |
+| `src/nav/spa.css` | Sayfalar arası View Transition: menü ve üst bar sabit, içerik yumuşak geçer (yalnızca prerender edilen geçişlerde görünür). |
+| `src/sidebar/emoji-menu.css` | Menü açılış animasyonu sadece oturumdaki ilk sayfada. |

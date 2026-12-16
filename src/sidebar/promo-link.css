@@ -1,0 +1,5 @@
+/* Promosyonlar: alt menü ve ok gizli (tıklayınca promo-link.js doğrudan /tr/promotions/'a götürür) */
+.Sidebar__menu > .Sidebar__group:first-child .Sidebar__dropChevron,
+.Sidebar__menu > .Sidebar__group:first-child .Sidebar__subList {
+    display: none !important;
+}

@@ -13,11 +13,15 @@ module.exports = {
 
     CSS_FILES: [
         'src/core/base.css',
+        'src/theme/tokens.css',
+        'src/theme/layout.css',
+        'src/sidebar/promo-link.css',
         'src/popup/popup.css',
     ],
 
     JS_FILES: [
         'src/core/core.js',          // window.DM yardımcıları — HER ZAMAN İLK
+        'src/sidebar/promo-link.js',
         'src/popup/popup.js',
     ],
 };

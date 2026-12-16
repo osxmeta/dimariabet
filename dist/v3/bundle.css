@@ -1,0 +1,305 @@
+/* DIMARIABET v3 */
+
+/* ===== src/core/base.css ===== */
+/* ============================================================
+   DIMARIABET - base.css
+   Ortak değişkenler / küçük düzeltmeler.
+   Sitenin tema değişkenleri: var(--brand), var(--surface), var(--text)... (docs/02-kod-yapisi.md)
+   Seçiciler hash'siz: .Bilesen__sinif   (docs/04-bolumler.md)
+   ============================================================ */
+
+:root {
+    --dm-radius: var(--r-lg, 12px);
+}
+
+/* ===== src/theme/tokens.css ===== */
+/* ============================================================
+   DIMARIABET - Tema (Gamdom havası: koyu zemin + neon yeşil)
+   Panel renkleri <html style> ile inline geliyor → ezmek için !important şart.
+   ============================================================ */
+
+:root {
+    --brand: #00e07a !important;
+    --brand-text: #06120b !important;
+
+    --bg: #0f151b !important;
+    --surface: #161e27 !important;
+    --surface-alt: #0c1116 !important;
+    --surface-hover: #1f2a35 !important;
+
+    --sidebar-bg: #0c1116 !important;
+    --top-header-bar: #0c1116 !important;
+    --sb-text-color: #c9d3de !important;
+
+    --text: #e8edf3 !important;
+    --text-muted: #8d9bab !important;
+    --text-dim: #66768a !important;
+
+    --accent: #00e07a !important;
+    --accent-text: #06120b !important;
+    --accent-casino: #00e07a !important;
+    --accent-spor: #8b5cf6 !important;
+
+    --border: #1d2731 !important;
+    --positive: #00e07a !important;
+    --negative: #ff4d6a !important;
+    --gold: #ffc44d !important;
+
+    --r-md: 8px !important;
+    --r-lg: 12px !important;
+
+    --dm-glow: 0 0 0 2px var(--brand), 0 10px 28px rgba(0, 224, 122, .18);
+}
+
+/* ===== src/theme/layout.css ===== */
+/* ============================================================
+   DIMARIABET - Yerleşim / bileşen görünümü (Gamdom havası)
+   Sadece garantili Folder__local class'ları hedeflenir.
+   ============================================================ */
+
+/* ---------- Sol menü ---------- */
+.Sidebar__sidebar,
+.Sidebar__pillbar {
+    box-shadow: none;
+}
+.Sidebar__sidebar {
+    border-right: 1px solid var(--border);
+}
+.Sidebar__pillbar {
+    border-bottom: 1px solid var(--border);
+}
+.Sidebar__tabs {
+    padding: 4px;
+    background: var(--surface);
+    border-radius: 10px;
+}
+.Sidebar__tab {
+    height: 34px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+}
+.Sidebar__tabActive {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.Sidebar__menu {
+    background: transparent;
+    border-radius: 0;
+    padding: 4px 0;
+}
+.Sidebar__navItem {
+    height: 42px;
+    border-radius: var(--r-md);
+    transition: background .12s ease, color .12s ease;
+}
+.Sidebar__navItem:hover {
+    background: var(--surface);
+}
+.Sidebar__navItem:hover .Sidebar__navIcon {
+    color: var(--brand);
+}
+
+/* ---------- Üst bar ---------- */
+.TopBar__header {
+    box-shadow: none;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Hero ---------- */
+.Hero__heroPanel {
+    background:
+        radial-gradient(ellipse 60% 90% at 15% 0%, rgba(0, 224, 122, .13), transparent 70%),
+        linear-gradient(180deg, var(--surface-alt) 0%, var(--bg) 100%);
+}
+.Hero__headline {
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+.Hero__cta {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 6px 18px rgba(0, 224, 122, .25);
+}
+.Hero__categoryCard {
+    border-color: var(--border);
+    background: var(--surface);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+.Hero__categoryCasino:hover {
+    box-shadow: var(--dm-glow);
+}
+.Hero__categorySpor:hover {
+    box-shadow: 0 0 0 2px var(--accent-spor), 0 10px 28px rgba(139, 92, 246, .2);
+}
+.Hero__categoryFooter {
+    font-weight: 700;
+}
+
+/* ---------- Arama ---------- */
+.SearchBar__wrap {
+    height: 48px;
+    background: var(--surface);
+    border-color: transparent;
+    border-radius: 10px;
+}
+
+/* ---------- Oyun kartları ---------- */
+.GamesStrip__card:hover {
+    box-shadow: none;
+    transform: translateY(-4px);
+}
+.GamesStrip__thumbWrap {
+    border-radius: 10px;
+    transition: box-shadow var(--transition);
+}
+.GamesStrip__card:hover .GamesStrip__thumbWrap {
+    box-shadow: var(--dm-glow);
+}
+.GamesStrip__demoBtn {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 6px 16px rgba(0, 0, 0, .4);
+}
+.GamesStrip__gameName {
+    font-weight: 700;
+}
+
+/* ---------- Promosyon şeridi ---------- */
+.PromotionsStrip__title {
+    font-weight: 800;
+}
+
+/* ---------- Footer ---------- */
+.Shell__footerBand {
+    border-top: 1px solid var(--border);
+}
+
+/* ===== src/sidebar/promo-link.css ===== */
+/* Promosyonlar: alt menü ve ok gizli (tıklayınca promo-link.js doğrudan /tr/promotions/'a götürür) */
+.Sidebar__menu > .Sidebar__group:first-child .Sidebar__dropChevron,
+.Sidebar__menu > .Sidebar__group:first-child .Sidebar__subList {
+    display: none !important;
+}
+
+/* ===== src/popup/popup.css ===== */
+/* ============================================================
+   DIMARIABET - Hoş geldin popup'ı  (src/popup/popup.js ile)
+   z-index 90: canlı destek (70) üstünde, AuthModal (100) altında
+   ============================================================ */
+
+.dm-popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md, 16px);
+    background: rgba(5, 12, 20, .72);
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+.dm-popup-overlay.dm-open { opacity: 1; }
+
+.dm-popup {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    overflow: hidden;
+    background: var(--surface, #203743);
+    border: 1px solid var(--border, #2a4151);
+    border-radius: var(--r-lg, 12px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+    color: var(--text, #f7fafc);
+    font-family: var(--font-sans, Inter, sans-serif);
+    transform: translateY(16px) scale(.97);
+    transition: transform .3s cubic-bezier(.2, .9, .3, 1.2);
+}
+.dm-popup-overlay.dm-open .dm-popup { transform: none; }
+
+.dm-popup__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--surface-alt, #13232d);
+}
+
+.dm-popup__body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dm-popup__badge {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: var(--r-pill, 999px);
+    background: var(--accent-active, var(--accent, #118505));
+    color: var(--accent-text, #fff);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.dm-popup__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.dm-popup__desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-muted, #9fbed0);
+}
+
+.dm-popup__actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+.dm-popup__btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 18px;
+    border: 1px solid var(--border, #2a4151);
+    border-radius: var(--r-md, 8px);
+    background: var(--surface-alt, #13232d);
+    color: var(--text, #f7fafc);
+    font: 600 14px var(--font-sans, Inter, sans-serif);
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter var(--transition, 150ms ease);
+}
+.dm-popup__btn:hover { filter: brightness(1.15); }
+.dm-popup__btn--primary {
+    border-color: transparent;
+    background: var(--brand, #1475e1);
+    color: var(--brand-text, #fff);
+}
+
+.dm-popup__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .55);
+    color: #fff;
+    font-size: 18px;
+    line-height: 34px;
+    cursor: pointer;
+    transition: background var(--transition, 150ms ease);
+}
+.dm-popup__close:hover { background: rgba(0, 0, 0, .8); }
+
+@media (max-width: 480px) {
+    .dm-popup__title { font-size: 19px; }
+    .dm-popup__actions { flex-direction: column; }
+}

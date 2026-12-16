@@ -28,3 +28,11 @@
 | `src/popup/*` | Sözleşme dışı `.btn` class'ları kaldırıldı, kendi `dm-popup__btn` stilleri. Misafir tespiti `/auth/me` ile. Kod sadeleştirildi. |
 | `src/core/core.js` | Sadece kullanılan yardımcılar: `$`, `el`, `waitFor`, `isGuest`, `log`. |
 | `dist/loader.js` | Kısa loader (dev modu kaldırıldı). |
+
+## 2026-12-16 (v3 - Gamdom havası redesign + Promosyonlar linki)
+
+| Dosya | Güncelleme |
+|-------|-----------|
+| `src/theme/tokens.css` | Yeni palet: koyu zemin `#0f151b`, yüzey `#161e27`, neon yeşil marka `#00e07a` (koyu yazı), spor vurgusu mor `#8b5cf6`. Panel inline renklerini `!important` ile ezer. |
+| `src/theme/layout.css` | Sidebar düz/çizgili, sekmeler hap içinde; üst bar çizgi; hero yeşil ışıma; arama, oyun kartı (yeşil halka hover), kategori kartları, footer çizgisi. |
+| `src/sidebar/promo-link.*` | Sol menü "Promosyonlar" alt menü açmıyor, doğrudan `/tr/promotions/`'a gidiyor; ok ve alt liste gizli. |

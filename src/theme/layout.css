@@ -1,0 +1,117 @@
+/* ============================================================
+   DIMARIABET - Yerleşim / bileşen görünümü (Gamdom havası)
+   Sadece garantili Folder__local class'ları hedeflenir.
+   ============================================================ */
+
+/* ---------- Sol menü ---------- */
+.Sidebar__sidebar,
+.Sidebar__pillbar {
+    box-shadow: none;
+}
+.Sidebar__sidebar {
+    border-right: 1px solid var(--border);
+}
+.Sidebar__pillbar {
+    border-bottom: 1px solid var(--border);
+}
+.Sidebar__tabs {
+    padding: 4px;
+    background: var(--surface);
+    border-radius: 10px;
+}
+.Sidebar__tab {
+    height: 34px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+}
+.Sidebar__tabActive {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.Sidebar__menu {
+    background: transparent;
+    border-radius: 0;
+    padding: 4px 0;
+}
+.Sidebar__navItem {
+    height: 42px;
+    border-radius: var(--r-md);
+    transition: background .12s ease, color .12s ease;
+}
+.Sidebar__navItem:hover {
+    background: var(--surface);
+}
+.Sidebar__navItem:hover .Sidebar__navIcon {
+    color: var(--brand);
+}
+
+/* ---------- Üst bar ---------- */
+.TopBar__header {
+    box-shadow: none;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Hero ---------- */
+.Hero__heroPanel {
+    background:
+        radial-gradient(ellipse 60% 90% at 15% 0%, rgba(0, 224, 122, .13), transparent 70%),
+        linear-gradient(180deg, var(--surface-alt) 0%, var(--bg) 100%);
+}
+.Hero__headline {
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+.Hero__cta {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 6px 18px rgba(0, 224, 122, .25);
+}
+.Hero__categoryCard {
+    border-color: var(--border);
+    background: var(--surface);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+.Hero__categoryCasino:hover {
+    box-shadow: var(--dm-glow);
+}
+.Hero__categorySpor:hover {
+    box-shadow: 0 0 0 2px var(--accent-spor), 0 10px 28px rgba(139, 92, 246, .2);
+}
+.Hero__categoryFooter {
+    font-weight: 700;
+}
+
+/* ---------- Arama ---------- */
+.SearchBar__wrap {
+    height: 48px;
+    background: var(--surface);
+    border-color: transparent;
+    border-radius: 10px;
+}
+
+/* ---------- Oyun kartları ---------- */
+.GamesStrip__card:hover {
+    box-shadow: none;
+    transform: translateY(-4px);
+}
+.GamesStrip__thumbWrap {
+    border-radius: 10px;
+    transition: box-shadow var(--transition);
+}
+.GamesStrip__card:hover .GamesStrip__thumbWrap {
+    box-shadow: var(--dm-glow);
+}
+.GamesStrip__demoBtn {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 6px 16px rgba(0, 0, 0, .4);
+}
+.GamesStrip__gameName {
+    font-weight: 700;
+}
+
+/* ---------- Promosyon şeridi ---------- */
+.PromotionsStrip__title {
+    font-weight: 800;
+}
+
+/* ---------- Footer ---------- */
+.Shell__footerBand {
+    border-top: 1px solid var(--border);
+}

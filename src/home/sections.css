@@ -316,3 +316,22 @@
     .dm-jackpot { flex-direction: column; align-items: flex-start; padding: 18px; }
     .dm-jackpot__num { font-size: 28px; }
 }
+
+/* Metin ve oran panelden gelir. Maske resmin kenarlarını zemine karıştırır. */
+.dm-slide--brand img {
+    width: auto;
+    max-width: 60%;
+    right: 6%;
+    object-fit: contain;
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+.dm-slide--brand {
+    background: radial-gradient(ellipse at 75% 50%, #003921, #0c1116 64%);
+}
+@media (max-width: 1023px) {
+    .dm-slide--brand img { max-width: 59%; right: 0; }
+    .dm-slide--brand::before { background: linear-gradient(90deg, #0c1116 25%, transparent 74%); }
+    .dm-slide--brand .dm-slide__text { max-width: 55%; padding-right: 0; }
+    .dm-slide--brand p { display: none; }
+}

@@ -41,3 +41,9 @@ code/
 ## Dokümantasyon
 
 Tam doküman (modüller, görsel boyutları, sorun giderme): `../docs/index.html` (tarayıcıda aç).
+
+### v10 tek dosya kurulumu
+
+CDN yayını olmadan kurmak için ilgili sürümdeki `dist/v10/panel.js` içeriği mevcut loader'ın yerine tek başına girilir. CSS alanı boş kalır. Bu dosyayı loader ile birlikte çalıştırmayın. Panel boyut sınırı varsa önce CDN yayın akışını tamamlayıp küçük loader'ı kullanın.
+
+`src/brand` içindeki logo ve altı metinsiz görsel derlemede gömülür. Slider eşleşmeleri `src/home/sections.js` içinde kampanya slug'ına göre tanımlıdır. Yeni kampanyalar panel görselini kullanır.

@@ -10,10 +10,21 @@ if (DM.isHome) {
     });
 
     /* --- Promosyon slider --- */
+    var artwork = {
+        '1000-tl-birthday-bonus': '@brand/gift.webp',
+        '15-percent-instant-sports-loss-bonus': '@brand/sports.webp',
+        'withdrawal-limits-have-been-updated': '@brand/card.webp',
+        '30-percent-wager-free-instant-loss-bonus': '@brand/dealer.webp',
+        'extra-deposit-freespins': '@brand/tiger.webp',
+        '100-percent-welcome-bonus': '@brand/zeus.webp'
+    };
+    function slideImage(p) {
+        return Object.prototype.hasOwnProperty.call(artwork, p.slug) ? artwork[p.slug] : p.imageUrl;
+    }
     fetch(API + '/promotions?locale=tr', { credentials: 'include' })
         .then(function (r) { return r.json(); })
         .then(function (d) {
-            var list = (d.promotions || []).filter(function (p) { return p.imageUrl; }).slice(0, 6);
+            var list = (d.promotions || []).filter(slideImage).slice(0, 6);
             if (list.length) DM.mount('dm-slider', '.Hero__heroPanel', 'beforebegin', function () { return slider(list); });
         });
 
@@ -25,14 +36,27 @@ if (DM.isHome) {
         }
         var s = DM.el('section', { class: 'dm-slider' }, '<div class="dm-slider__stage">' + list.map(function (p, i) {
             return '<a class="dm-slide' + (i ? '' : ' is-on') + '" href="/tr/promotions/' + p.slug + '/" draggable="false">' +
-                '<img src="' + p.imageUrl + '" alt="" decoding="async" draggable="false">' +
-                '<div class="dm-slide__text"><span class="dm-slide__tag">' + ({ casino: 'Casino', spor: 'Spor' }[p.category] || 'Promosyon') + '</span>' +
+                '<img alt="" decoding="async" draggable="false">' +
+                '<div class="dm-slide__text"><span class="dm-slide__tag">' + ({ casino: 'Casino', spor: 'Spor' }[String(p.category).toLowerCase()] || 'Promosyon') + '</span>' +
                 '<h2>' + p.title.replace(/\s+!$/, '!') + '</h2><p>' + desc(p) + '</p><span class="dm-slide__btn">Hemen Katıl</span></div></a>';
         }).join('') + '</div><div class="dm-slider__dots">' + list.map(function (_, i) {
             return '<button aria-label="' + (i + 1) + '"' + (i ? '' : ' class="is-on"') + '><i></i></button>';
         }).join('') + '</div><button class="dm-slider__nav" data-d="-1" aria-label="Önceki"></button><button class="dm-slider__nav" data-d="1" aria-label="Sonraki"></button>');
 
         var cur = 0, slides = s.querySelectorAll('.dm-slide'), dots = s.querySelectorAll('.dm-slider__dots button');
+        slides.forEach(function (slide, i) {
+            var image = slide.querySelector('img'), p = list[i];
+            var src = slideImage(p);
+            if (src !== p.imageUrl) {
+                slide.classList.add('dm-slide--brand');
+                image.onerror = function () {
+                    image.onerror = null;
+                    slide.classList.remove('dm-slide--brand');
+                    if (p.imageUrl) image.src = p.imageUrl;
+                };
+            }
+            image.src = src;
+        });
         function go(i) {
             cur = (i + slides.length) % slides.length;
             slides.forEach(function (e, k) { e.classList.toggle('is-on', k === cur); });

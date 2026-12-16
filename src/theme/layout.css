@@ -35,6 +35,10 @@
 }
 
 /* ---------- Üst bar ---------- */
+.TopBar__brand img.TopBar__brandLogo {
+    content: url("@brand/logo.svg") !important;
+    object-fit: contain;
+}
 .TopBar__header {
     box-shadow: none;
     border-bottom: 1px solid var(--border);

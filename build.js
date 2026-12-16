@@ -65,6 +65,11 @@ function build(version) {
     const js = bundler.buildJS(version);
     fs.writeFileSync(path.join(dir, 'bundle.css'), css.content);
     fs.writeFileSync(path.join(dir, 'bundle.js'), js.content);
+    // Tek dosya ile panel kurulumu, CDN yayını gerektirmez.
+    const panel = '(function(){\nif(window.__DM_LOADED__) return;\n' +
+        'var style=document.createElement("style");\nstyle.textContent=' + JSON.stringify(css.content) +
+        ';\ndocument.head.appendChild(style);\n' + js.content + '\n})();\n';
+    fs.writeFileSync(path.join(dir, 'panel.js'), panel);
 
     const info = getVersionInfo();
     if (info.versions.indexOf(version) === -1) info.versions.push(version);

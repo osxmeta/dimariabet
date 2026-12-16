@@ -9,6 +9,14 @@ const config = require('./build.config');
 
 const BASE = __dirname;
 
+function embedBrand(content) {
+    return content.replace(/@brand\/([a-z]+\.(?:svg|webp))/g, (_, name) => {
+        const data = fs.readFileSync(path.join(BASE, 'src/brand', name));
+        const type = name.endsWith('.svg') ? 'svg+xml' : 'webp';
+        return 'data:image/' + type + ';base64,' + data.toString('base64');
+    });
+}
+
 function read(file) {
     const p = path.join(BASE, file);
     if (!fs.existsSync(p)) {
@@ -34,7 +42,7 @@ function buildCSS(version) {
         out += '\n/* ===== ' + file + ' ===== */\n' + c.trim() + '\n';
         count++;
     });
-    return { content: out, count: count };
+    return { content: embedBrand(out), count: count };
 }
 
 /**
@@ -59,7 +67,7 @@ function buildJS(version) {
         '(window.DM = window.DM || {}).version = "' + version + '";\n' +
         body +
         '})();\n';
-    return { content: out, count: count };
+    return { content: embedBrand(out), count: count };
 }
 
 module.exports = { buildCSS: buildCSS, buildJS: buildJS, config: config };

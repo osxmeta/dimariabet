@@ -57,3 +57,9 @@
 |-------|-----------|
 | `src/home/sections.js` | Slider süresini CSS ilerleme çubuğu belirler (hover'da durur), parmak/fare ile kaydırma, açıklamada başlık tekrarı ve "Bonusu !" boşluğu temizlenir. |
 | `src/home/sections.css` | Yumuşak çapraz geçiş + yavaş zoom (Ken Burns), yazılar sırayla süzülür, ilerleme çubuklu noktalar, cam efektli oklar, kenarları silikleşen duyuru bandı. Hero slider altında kompakt şerit: kayıt kartı + küçültülmüş Casino/Spor kartları. `prefers-reduced-motion` desteği. |
+
+## 2026-12-16 (v7)
+
+| Dosya | Güncelleme |
+|-------|-----------|
+| `src/home/sections.js` | Slider açıklamasındaki HTML etiketleri (`<br>`) temizlenir; Hoş Geldin slaytında metin boş görünüyordu. **Panelde v7 kullan.** |

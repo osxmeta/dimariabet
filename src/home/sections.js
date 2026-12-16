@@ -20,7 +20,7 @@ if (DM.isHome) {
     function slider(list) {
         // Açıklama başlığı tekrar ediyorsa baştan at
         function desc(p) {
-            var t = p.title.replace(/[\s!.]+$/, ''), d = (p.shortDescription || '').replace(/\s+/g, ' ').trim();
+            var t = p.title.replace(/[\s!.]+$/, ''), d = (p.shortDescription || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
             return d.indexOf(t) === 0 ? d.slice(t.length).replace(/^[\s!.:–-]+/, '') : d;
         }
         var s = DM.el('section', { class: 'dm-slider' }, '<div class="dm-slider__stage">' + list.map(function (p, i) {

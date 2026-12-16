@@ -171,9 +171,9 @@
 }
 
 /* ===== src/sidebar/promo-link.css ===== */
-/* Promosyonlar: alt menü ve ok gizli (tıklayınca promo-link.js doğrudan /tr/promotions/'a götürür) */
-.Sidebar__menu > .Sidebar__group:first-child .Sidebar__dropChevron,
-.Sidebar__menu > .Sidebar__group:first-child .Sidebar__subList {
+/* Promosyonlar grubu (promo-link.js işaretler): ok ve alt liste gizli */
+[data-dm-promo] .Sidebar__dropChevron,
+[data-dm-promo] .Sidebar__subList {
     display: none !important;
 }
 

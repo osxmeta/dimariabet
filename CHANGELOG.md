@@ -35,4 +35,4 @@
 |-------|-----------|
 | `src/theme/tokens.css` | Yeni palet: koyu zemin `#0f151b`, yüzey `#161e27`, neon yeşil marka `#00e07a` (koyu yazı), spor vurgusu mor `#8b5cf6`. Panel inline renklerini `!important` ile ezer. |
 | `src/theme/layout.css` | Sidebar düz/çizgili, sekmeler hap içinde; üst bar çizgi; hero yeşil ışıma; arama, oyun kartı (yeşil halka hover), kategori kartları, footer çizgisi. |
-| `src/sidebar/promo-link.*` | Sol menü "Promosyonlar" alt menü açmıyor, doğrudan `/tr/promotions/`'a gidiyor; ok ve alt liste gizli. |
+| `src/sidebar/promo-link.*` | Sol menü "Promosyonlar" alt menü açmıyor, doğrudan `/tr/promotions/`'a gidiyor; grup metinden bulunup `data-dm-promo` ile işaretlenir, ok ve alt liste gizli (her sayfada, menü sırasından bağımsız). |

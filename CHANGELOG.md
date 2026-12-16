@@ -63,3 +63,10 @@
 | Dosya | Güncelleme |
 |-------|-----------|
 | `src/home/sections.js` | Slider açıklamasındaki HTML etiketleri (`<br>`) temizlenir; Hoş Geldin slaytında metin boş görünüyordu. **Panelde v7 kullan.** |
+
+## 2026-12-16 (v8 - Animasyonlu emoji menü)
+
+| Dosya | Güncelleme |
+|-------|-----------|
+| `src/sidebar/emoji-menu.*` | Sol menü ve Casino/Spor sekmelerinde ikonlar yerine animasyonlu 3D emojiler (Google Noto Animated Emoji, **CC BY 4.0**, Lottie; oynatıcı jsDelivr `lottie-web@5.12.2` light). Normalde sabit; üstüne gelince oynar; bulunulan sayfanın öğesi sürekli oynar; dokunmatikte sırayla bir kez oynar. Yaylanan emoji, sol yeşil çizgi, parıltı, sırayla süzülerek açılış, Promosyonlar'da nabız noktası. |
+| `src/theme/layout.css` | Eski sidebar hover kuralları kaldırıldı (emoji-menu.css'e taşındı). |

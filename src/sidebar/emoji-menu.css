@@ -1,0 +1,108 @@
+/* ============ Sol menü: animasyonlu emoji + akıcı etkileşim ============ */
+:root { --dm-spring: cubic-bezier(.34, 1.56, .64, 1); }
+
+.Sidebar__sidebar {
+    background:
+        radial-gradient(ellipse 120% 40% at 0% 0%, rgba(0, 224, 122, .07), transparent 60%),
+        var(--sidebar-bg);
+}
+
+/* Emoji kutusu */
+.dm-has-emo > .Sidebar__navIcon { display: none; }
+.dm-emo {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    background: center / contain no-repeat;
+    filter: grayscale(.25) saturate(.85) brightness(.95);
+    transition: transform .45s var(--dm-spring), filter .3s ease;
+}
+.dm-emo.is-live { background: none !important; }
+.dm-emo svg { display: block; }
+.dm-has-emo:hover .dm-emo,
+.dm-active .dm-emo { filter: none; transform: scale(1.2) rotate(-6deg); }
+.dm-has-emo:active .dm-emo { transform: scale(.92); transition-duration: .1s; }
+
+/* Menü öğesi */
+.Sidebar__navItem {
+    position: relative;
+    height: 44px;
+    border-radius: 12px;
+    isolation: isolate;
+    transition: color .25s ease, background-color .25s ease;
+}
+.Sidebar__navItem::before {           /* sol vurgu çizgisi */
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 0;
+    border-radius: 0 3px 3px 0;
+    background: var(--brand);
+    box-shadow: 0 0 12px var(--brand);
+    transform: translateY(-50%);
+    transition: height .35s var(--dm-spring);
+}
+.Sidebar__navItem::after {            /* yumuşak parıltı */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgba(0, 224, 122, .14), rgba(0, 224, 122, .02) 70%);
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+.Sidebar__navItem:hover { background: transparent; color: var(--text); }
+.Sidebar__navItem:hover::after,
+.dm-active.Sidebar__navItem::after { opacity: 1; }
+.Sidebar__navItem:hover::before { height: 40%; }
+.dm-active.Sidebar__navItem::before { height: 60%; }
+.dm-active.Sidebar__navItem { color: var(--text); }
+.dm-active.Sidebar__navItem .Sidebar__navLabel { color: var(--text); font-weight: 700; }
+.Sidebar__navLabel { transition: transform .35s var(--dm-spring), color .25s; }
+.Sidebar__navItem:hover .Sidebar__navLabel { transform: translateX(3px); color: var(--text); }
+
+/* Promosyonlar: nabız atan nokta */
+[data-dm-promo] .Sidebar__navLabel::after {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-left: 8px;
+    vertical-align: 2px;
+    border-radius: 50%;
+    background: var(--brand);
+    animation: dm-dot 1.8s ease-out infinite;
+}
+@keyframes dm-dot {
+    0% { box-shadow: 0 0 0 0 rgba(0, 224, 122, .7); }
+    100% { box-shadow: 0 0 0 8px rgba(0, 224, 122, 0); }
+}
+
+/* Açılışta öğeler sırayla süzülür */
+@keyframes dm-side-in { from { opacity: 0; transform: translateX(-14px); } }
+.Sidebar__menu > * { animation: dm-side-in .55s var(--dm-ease, ease) both; animation-delay: min(calc(var(--i, 0) * 28ms), 700ms); }
+
+/* Ayırıcı ve başlık */
+.Sidebar__divider { background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent) !important; border: 0 !important; height: 1px; }
+.Sidebar__caption { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); }
+
+/* Casino / Spor sekmeleri */
+.Sidebar__tabs { flex: 1; }
+.Sidebar__tab { flex: 1; justify-content: center; padding: 0 10px; gap: 6px; transition: background-color .3s ease, color .3s ease, box-shadow .3s ease, transform .3s var(--dm-spring); }
+.Sidebar__tab .dm-emo { width: 18px; height: 18px; }
+.Sidebar__tab:hover { transform: translateY(-1px); }
+.Sidebar__tabCasino.Sidebar__tabActive { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 20px -4px rgba(0, 224, 122, .55); }
+.Sidebar__tabSpor.Sidebar__tabActive { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 20px -4px rgba(139, 92, 246, .6); }
+.Sidebar__tabActive .dm-emo { transform: scale(1.1); }
+
+/* Daraltılmış menü: sadece emoji */
+.Sidebar__collapsed .dm-emo { width: 26px; height: 26px; }
+.Sidebar__collapsed .Sidebar__navItem::before { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .Sidebar__menu > * { animation: none; }
+    .dm-emo, .Sidebar__navLabel { transition: none; }
+}

@@ -16,6 +16,7 @@ module.exports = {
         'src/theme/tokens.css',
         'src/theme/layout.css',
         'src/sidebar/promo-link.css',
+        'src/sidebar/emoji-menu.css',
         'src/home/sections.css',
         'src/nav/nav.css',
         'src/popup/popup.css',
@@ -24,6 +25,7 @@ module.exports = {
     JS_FILES: [
         'src/core/core.js',          // window.DM yardımcıları — HER ZAMAN İLK
         'src/sidebar/promo-link.js',
+        'src/sidebar/emoji-menu.js',
         'src/home/sections.js',
         'src/nav/nav.js',
         'src/popup/popup.js',

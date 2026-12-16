@@ -33,17 +33,6 @@
     border-radius: 0;
     padding: 4px 0;
 }
-.Sidebar__navItem {
-    height: 42px;
-    border-radius: var(--r-md);
-    transition: background .12s ease, color .12s ease;
-}
-.Sidebar__navItem:hover {
-    background: var(--surface);
-}
-.Sidebar__navItem:hover .Sidebar__navIcon {
-    color: var(--brand);
-}
 
 /* ---------- Üst bar ---------- */
 .TopBar__header {

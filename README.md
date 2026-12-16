@@ -22,7 +22,7 @@ code/
 ## Akış
 
 1. `src/<ozellik>/` altına CSS/JS yaz, `build.config.js` listesine ekle.
-2. Test: `npm run dev` → sitede `?dmdev=1` (loader paneldeyse) ya da `localhost:3000`'deki bookmarklet.
+2. Test: `npm run dev` → `localhost:3000`'deki bookmarklet'i sitede tıkla.
 3. Yayın: `node build.js --new` → commit + push → paneldeki loader'da `V = "vN"` yap.
 4. Geri dönüş: paneldeki `V`'yi eski versiyona çevirmek yeterli (eski klasörler silinmez).
 

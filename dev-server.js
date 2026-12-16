@@ -5,10 +5,7 @@
  *
  * /bundle.css ve /bundle.js her istekte src/'den taze üretilir (build ile birebir aynı içerik).
  *
- * Canlı sitede yerel kodu görmenin 2 yolu:
- *  1) Loader panelde yüklüyse: https://dimariabet.com/?dmdev=1  → artık her sayfada localhost'tan yükler
- *     (site her linkte tam yenileme yaptığı için en rahatı bu). Kapatmak: ?dmdev=0
- *  2) Loader henüz panelde değilse: http://localhost:3000 sayfasındaki bookmarklet (her sayfada tekrar tıkla)
+ * Canlı sitede yerel kodu görmek: http://localhost:3000 sayfasındaki bookmarklet (her sayfada tekrar tıkla)
  */
 
 const http = require('http');
@@ -29,8 +26,7 @@ function page() {
         'a.bm{display:inline-block;background:#1475e1;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:700}' +
         'code{background:#13232d;padding:2px 6px;border-radius:4px;color:#9fbed0}li{color:#9fbed0}</style></head><body>' +
         '<h1>DIMARIA DEV</h1>' +
-        '<p><b>Yol 1 (loader paneldeyse):</b> <code>https://dimariabet.com/?dmdev=1</code> aç. Kapatmak için <code>?dmdev=0</code>.</p>' +
-        '<p><b>Yol 2 (bookmarklet):</b> Butonu yer imleri çubuğuna sürükle, sitede tıkla:</p>' +
+        '<p>Butonu yer imleri çubuğuna sürükle, sitede tıkla:</p>' +
         '<p><a class="bm" href="' + bookmarklet + '">DIMARIA DEV</a></p>' +
         '<h3>CSS (' + c.CSS_FILES.length + ')</h3><ul>' + c.CSS_FILES.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
         '<h3>JS (' + c.JS_FILES.length + ')</h3><ul>' + c.JS_FILES.map(f => '<li>' + f + '</li>').join('') + '</ul>' +

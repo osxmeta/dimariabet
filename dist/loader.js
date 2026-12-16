@@ -1,6 +1,6 @@
 /* DIMARIABET Loader */
 (function () {
-    var V = "v3";
+    var V = "v4";
     var BASE = "https://cdn.jsdelivr.net/gh/osxmeta/dimariabet@main/dist/" + V;
     var l = document.createElement("link");
     l.rel = "stylesheet";

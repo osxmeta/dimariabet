@@ -42,3 +42,11 @@
 | Dosya | Güncelleme |
 |-------|-----------|
 | `dist/v4` | v3 ile aynı içerik + Promosyonlar düzeltmesi. v3 jsDelivr'da eski haliyle önbellekte kaldığı için yeni klasör (kural: aynı sürümün üstüne yazma). **Panelde v4 kullan.** |
+
+## 2026-12-16 (v5 - Bölümler: slider, özellikler, kategoriler, jackpot, ödemeler, mobil menü)
+
+| Dosya | Güncelleme |
+|-------|-----------|
+| `src/core/core.js` | `DM.isHome`, `DM.mount` (React silerse geri koyar), `DM.icon` (SVG ikon seti). |
+| `src/home/sections.*` | Ana sayfa: kayan duyuru bandı, promosyon slider (API'den, 5 sn otomatik, ok + nokta), 4 özellik kutusu, 6 renkli kategori kartı, canlı artan Mega Jackpot sayacı, ödeme yöntemleri bandı. |
+| `src/nav/nav.*` | Masaüstü üst bar: Promosyonlar + VIP butonları. Mobil: sabit alt menü (Menü, Casino, Spor, ortada büyük Promosyon, Destek); destek baloncuğu mobilde gizli. |

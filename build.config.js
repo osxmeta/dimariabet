@@ -16,12 +16,16 @@ module.exports = {
         'src/theme/tokens.css',
         'src/theme/layout.css',
         'src/sidebar/promo-link.css',
+        'src/home/sections.css',
+        'src/nav/nav.css',
         'src/popup/popup.css',
     ],
 
     JS_FILES: [
         'src/core/core.js',          // window.DM yardımcıları — HER ZAMAN İLK
         'src/sidebar/promo-link.js',
+        'src/home/sections.js',
+        'src/nav/nav.js',
         'src/popup/popup.js',
     ],
 };

@@ -11,15 +11,15 @@ if (DM.isHome) {
 
     /* --- Promosyon slider --- */
     var artwork = {
-        '1000-tl-birthday-bonus': '@brand/gift.webp',
-        '15-percent-instant-sports-loss-bonus': '@brand/sports.webp',
-        'withdrawal-limits-have-been-updated': '@brand/card.webp',
-        '30-percent-wager-free-instant-loss-bonus': '@brand/dealer.webp',
-        'extra-deposit-freespins': '@brand/zeus.webp',
-        '100-percent-welcome-bonus': '@brand/zeusdark.webp'
+        '1000-tl-birthday-bonus': { desktop: '@brand/birthday.webp', mobile: '@brand/birthdaymobile.webp' },
+        '15-percent-instant-sports-loss-bonus': { desktop: '@brand/sport.webp', mobile: '@brand/sportmobile.webp' },
+        'withdrawal-limits-have-been-updated': { desktop: '@brand/vault.webp', mobile: '@brand/vaultmobile.webp' },
+        '30-percent-wager-free-instant-loss-bonus': { desktop: '@brand/casino.webp', mobile: '@brand/casinomobile.webp' },
+        'extra-deposit-freespins': { desktop: '@brand/olympus.webp', mobile: '@brand/olympusmobile.webp' },
+        '100-percent-welcome-bonus': { desktop: '@brand/zeusdark.webp', mobile: '@brand/zeusmobile.webp' }
     };
     function slideImage(p) {
-        return Object.prototype.hasOwnProperty.call(artwork, p.slug) ? artwork[p.slug] : p.imageUrl;
+        return Object.prototype.hasOwnProperty.call(artwork, p.slug) ? artwork[p.slug].desktop : p.imageUrl;
     }
     fetch(API + '/promotions?locale=tr', { credentials: 'include' })
         .then(function (r) { return r.json(); })
@@ -50,15 +50,13 @@ if (DM.isHome) {
             if (src !== p.imageUrl) {
                 slide.classList.add('dm-slide--brand');
                 slide.dataset.campaign = p.slug;
-                if (p.slug === '100-percent-welcome-bonus') {
-                    var picture = DM.el('picture');
-                    var mobile = DM.el('source', { media: '(max-width: 500px)', srcset: '@brand/zeusmobile.webp' });
-                    slide.insertBefore(picture, image);
-                    picture.appendChild(mobile);
-                    picture.appendChild(image);
-                }
+                var picture = DM.el('picture');
+                var mobile = DM.el('source', { media: '(max-width: 500px)', srcset: artwork[p.slug].mobile });
+                slide.insertBefore(picture, image);
+                picture.appendChild(mobile);
+                picture.appendChild(image);
                 image.onerror = function () {
-                    if (mobile) mobile.remove();
+                    mobile.remove();
                     image.onerror = null;
                     slide.classList.remove('dm-slide--brand');
                     delete slide.dataset.campaign;

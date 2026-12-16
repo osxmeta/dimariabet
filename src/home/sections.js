@@ -15,8 +15,8 @@ if (DM.isHome) {
         '15-percent-instant-sports-loss-bonus': '@brand/sports.webp',
         'withdrawal-limits-have-been-updated': '@brand/card.webp',
         '30-percent-wager-free-instant-loss-bonus': '@brand/dealer.webp',
-        'extra-deposit-freespins': '@brand/tiger.webp',
-        '100-percent-welcome-bonus': '@brand/zeus.webp'
+        'extra-deposit-freespins': '@brand/zeus.webp',
+        '100-percent-welcome-bonus': '@brand/welcome.webp'
     };
     function slideImage(p) {
         return Object.prototype.hasOwnProperty.call(artwork, p.slug) ? artwork[p.slug] : p.imageUrl;
@@ -49,9 +49,11 @@ if (DM.isHome) {
             var src = slideImage(p);
             if (src !== p.imageUrl) {
                 slide.classList.add('dm-slide--brand');
+                slide.dataset.campaign = p.slug;
                 image.onerror = function () {
                     image.onerror = null;
                     slide.classList.remove('dm-slide--brand');
+                    delete slide.dataset.campaign;
                     if (p.imageUrl) image.src = p.imageUrl;
                 };
             }

@@ -78,3 +78,9 @@
 | `src/nav/spa.js` | Gerçek SPA mümkün değil (test: `next.router.push` adresi ve RSC verisini değiştiriyor ama sitenin Shell'i içeriği yenilemiyor; platform kodu). Yerine: linkin üstüne gelince prerender (Speculation Rules, Chrome/Edge), destek yoksa prefetch; ana sayfalar önden prefetch; sol menü kaydırma konumu korunur; `dm-first` sınıfı (ilk giriş). |
 | `src/nav/spa.css` | Sayfalar arası View Transition: menü ve üst bar sabit, içerik yumuşak geçer (yalnızca prerender edilen geçişlerde görünür). |
 | `src/sidebar/emoji-menu.css` | Menü açılış animasyonu sadece oturumdaki ilk sayfada. |
+
+## v11 · 16 Aralık 2026
+
+- Slider için yazısız altı yeni görsel. Başlıklar, açıklamalar ve hedef bağlantılar kampanya verisinden gelir.
+- 1232 × 360 masaüstü yerleşiminde metin 80–560 px arasında, okların dışında kalır. Mobilde açıklama gizlenir ve ilerleme göstergeleri kısalır.
+- Ana figürler yükseklik boyunca korunur. Otomatik yakınlaştırma özel görsellerde kapalıdır.

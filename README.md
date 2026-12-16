@@ -23,7 +23,7 @@ code/
 
 1. `src/<ozellik>/` altına CSS/JS yaz, `build.config.js` listesine ekle.
 2. Test: `npm run dev` → `localhost:3000`'deki bookmarklet'i sitede tıkla.
-3. Yayın: `node build.js --new` → commit + push → paneldeki loader'da `V = "vN"` yap.
+3. Yayın: `node build.js --new` → commit + push → build çıktısındaki 2 `purge.jsdelivr.net` adresini çağır (yoksa yeni klasör saatlerce 404 verir) → paneldeki loader'da `V = "vN"` yap.
 4. Geri dönüş: paneldeki `V`'yi eski versiyona çevirmek yeterli (eski klasörler silinmez).
 
 ## Kurallar (bu siteye özel)

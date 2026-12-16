@@ -85,6 +85,10 @@ function build(version) {
     console.log('  Push sonrası:');
     console.log('  ' + CDN + version + '/bundle.css');
     console.log('  ' + CDN + version + '/bundle.js');
+    console.log('  Push sonrası jsDelivr önbelleğini yenile (yoksa yeni klasör 404 verir):');
+    console.log('  curl -s https://purge.jsdelivr.net/gh/' + config.REPO + '@' + config.BRANCH + '/dist/' + version + '/bundle.css');
+    console.log('  curl -s https://purge.jsdelivr.net/gh/' + config.REPO + '@' + config.BRANCH + '/dist/' + version + '/bundle.js');
+    console.log('');
     console.log('  Panel JS alanına: dist/loader.js (V = "' + version + '")');
     console.log('');
 }

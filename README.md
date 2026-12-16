@@ -37,3 +37,7 @@ code/
 - Seçiciler hash'siz `.Bilesen__sinif`; sayfa türü için `.Shell__shell[data-section="casino|spor|neutral"]`.
 - Renkler için sitenin değişkenleri: `var(--brand)`, `var(--surface)`, `var(--text)`…
 - Aynı versiyon klasörünün üstüne yazma (jsDelivr `@main` önbelleği ~12 saate kadar eski dosyayı verir); her yayın `--new`.
+
+## Dokümantasyon
+
+Tam doküman (modüller, görsel boyutları, sorun giderme): `../docs/index.html` (tarayıcıda aç).
